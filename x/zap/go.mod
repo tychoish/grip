@@ -1,9 +1,9 @@
 module github.com/tychoish/grip/x/zap
 
-go 1.24
+go 1.26
 
 require (
-	github.com/tychoish/fun v0.14.9
+	github.com/tychoish/fun v0.15.0
 	github.com/tychoish/grip v0.4.8
 	go.uber.org/zap v1.27.1
 )

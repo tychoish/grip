@@ -1,6 +1,6 @@
 module github.com/tychoish/grip/x/github
 
-go 1.24
+go 1.26
 
 require (
 	github.com/google/go-github v17.0.0+incompatible
@@ -10,5 +10,5 @@ require (
 
 require (
 	github.com/google/go-querystring v1.1.0 // indirect
-	github.com/tychoish/fun v0.14.9 // indirect
+	github.com/tychoish/fun v0.15.0 // indirect
 )

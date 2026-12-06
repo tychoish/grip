@@ -1,6 +1,6 @@
 module github.com/tychoish/grip/x/benchmarks
 
-go 1.24
+go 1.26
 
 require (
 	github.com/rs/zerolog v1.27.0
@@ -13,9 +13,9 @@ require (
 require (
 	github.com/mattn/go-colorable v0.1.12 // indirect
 	github.com/mattn/go-isatty v0.0.14 // indirect
-	github.com/tychoish/fun v0.14.9 // indirect
+	github.com/tychoish/fun v0.15.0 // indirect
 	go.uber.org/multierr v1.10.0 // indirect
-	golang.org/x/sys v0.33.0 // indirect
+	golang.org/x/sys v0.45.0 // indirect
 )
 
 replace (

@@ -1,6 +1,6 @@
 module github.com/tychoish/grip/x/twitter
 
-go 1.24
+go 1.26
 
 require (
 	github.com/dghubble/go-twitter v0.0.0-20220626024101-68c0170dc641
@@ -14,5 +14,5 @@ require (
 	github.com/google/go-cmp v0.5.9 // indirect
 	github.com/google/go-querystring v1.1.0 // indirect
 	github.com/stretchr/testify v1.8.1 // indirect
-	github.com/tychoish/fun v0.14.9 // indirect
+	github.com/tychoish/fun v0.15.0 // indirect
 )

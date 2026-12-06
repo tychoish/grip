@@ -1,6 +1,6 @@
 module github.com/tychoish/grip/x/sumologic
 
-go 1.24
+go 1.26
 
 replace github.com/nutmegdevelopment/sumologic => github.com/tychoish/sumologic v1.0.0
 
@@ -11,5 +11,5 @@ require (
 
 require (
 	github.com/stretchr/testify v1.8.1 // indirect
-	github.com/tychoish/fun v0.14.9 // indirect
+	github.com/tychoish/fun v0.15.0 // indirect
 )

@@ -1,11 +1,11 @@
 module github.com/tychoish/grip/x/jira
 
-go 1.24
+go 1.26
 
 require (
 	github.com/andygrunwald/go-jira v1.15.1
 	github.com/dghubble/oauth1 v0.7.1
-	github.com/tychoish/fun v0.14.9
+	github.com/tychoish/fun v0.15.0
 	github.com/tychoish/grip v0.4.8
 )
 

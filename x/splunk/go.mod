@@ -1,6 +1,6 @@
 module github.com/tychoish/grip/x/splunk
 
-go 1.24
+go 1.26
 
 require (
 	github.com/fuyufjh/splunk-hec-go v0.4.0
@@ -10,5 +10,5 @@ require (
 require (
 	github.com/google/uuid v1.0.0 // indirect
 	github.com/stretchr/testify v1.8.1 // indirect
-	github.com/tychoish/fun v0.14.9 // indirect
+	github.com/tychoish/fun v0.15.0 // indirect
 )

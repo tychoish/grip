@@ -2,6 +2,7 @@ package send
 
 import (
 	"context"
+	"errors"
 	"runtime"
 	"sync"
 
@@ -86,13 +87,20 @@ func MakeAsyncGroup(ctx context.Context, bufferSize int, senders ...Sender) Send
 }
 
 func (s *asyncGroupSender) startSenderWorker(newSender Sender) {
+	pipe, err := s.broker.Subscribe(s.baseCtx)
+	if err != nil {
+		s.HandleError(err)
+		return
+	}
 	s.wg.Add(1)
 	go func(pipe chan message.Composer, sender Sender) {
 		defer s.wg.Done()
 		for {
 			select {
 			case <-s.shutdownSignal:
-				s.broker.Unsubscribe(s.baseCtx, pipe)
+				if err := s.broker.Unsubscribe(s.baseCtx, pipe); err != nil && !errors.Is(err, pubsub.ErrBrokerClosed) {
+					s.HandleError(err)
+				}
 				return
 			case <-s.ctx.Done():
 				return
@@ -102,7 +110,7 @@ func (s *asyncGroupSender) startSenderWorker(newSender Sender) {
 				}
 			}
 		}
-	}(s.broker.Subscribe(s.baseCtx), newSender)
+	}(pipe, newSender)
 }
 
 func (s *asyncGroupSender) SetPriority(p level.Priority) {
@@ -137,7 +145,9 @@ func (s *asyncGroupSender) Send(m message.Composer) {
 	if !ShouldLog(s, m) {
 		return
 	}
-	s.broker.Publish(s.ctx, m)
+	if err := s.broker.Send(s.ctx, m); err != nil && !errors.Is(err, pubsub.ErrBrokerClosed) {
+		s.HandleError(WrapError(err, m))
+	}
 }
 
 func (s *asyncGroupSender) Flush(ctx context.Context) error {

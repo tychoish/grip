@@ -117,14 +117,23 @@ func NewCollector(ctx context.Context, opts ...CollectorOptionProvider) (*Collec
 	c.broker = pubsub.NewQueueBroker(c.ctx, c.publish, pbopts)
 
 	for idx := range conf.Backends {
-		ch := c.broker.Subscribe(c.ctx)
+		ch, err := c.broker.Subscribe(c.ctx)
+		if err != nil {
+			c.cancel()
+			c.errs.Push(err)
+			return nil, c.errs.Resolve()
+		}
 
 		c.wg.Launch(
 			c.ctx,
 			conf.Backends[idx].
 				Worker(irt.Channel(c.ctx, ch)).
 				Operation(c.errs.Push).
-				PostHook(func() { c.broker.Unsubscribe(c.ctx, ch) }),
+				PostHook(func() {
+					if err := c.broker.Unsubscribe(c.ctx, ch); err != nil && !ers.Is(err, pubsub.ErrBrokerClosed, context.Canceled) {
+						c.errs.Push(err)
+					}
+				}),
 		)
 	}
 
@@ -339,7 +348,7 @@ func (c *Collector) spawnBackground(dur time.Duration, tr *tracked) {
 						return
 					case <-ticker.C:
 						for tr := range pipe.IteratorFront(c.ctx) {
-							c.broker.Publish(c.ctx, func(wr io.Writer, r Renderer) error {
+							if err := c.broker.Send(c.ctx, func(wr io.Writer, r Renderer) error {
 								buf := c.pool.Get()
 								defer c.pool.Put(buf)
 
@@ -347,7 +356,9 @@ func (c *Collector) spawnBackground(dur time.Duration, tr *tracked) {
 								_, err := wr.Write(buf.Bytes())
 
 								return err
-							})
+							}); err != nil && !ers.Is(err, pubsub.ErrBrokerClosed, context.Canceled) {
+								c.errs.Push(err)
+							}
 						}
 					}
 				}

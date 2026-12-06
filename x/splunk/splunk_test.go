@@ -113,10 +113,10 @@ func TestSendMethod(t *testing.T) {
 		t.Error("shoud not have been false")
 	}
 	if mock.numSent != 0 {
-		t.Errorf("%q should be equal to %q", mock.numSent, 0)
+		t.Errorf("%d should be equal to %d", mock.numSent, 0)
 	}
 	if mock.httpSent != 0 {
-		t.Errorf("%q should be equal to %q", mock.httpSent, 0)
+		t.Errorf("%d should be equal to %d", mock.httpSent, 0)
 	}
 
 	var m message.Composer
@@ -124,30 +124,30 @@ func TestSendMethod(t *testing.T) {
 	m.SetPriority(level.Debug)
 	s.sender.Send(m)
 	if mock.numSent != 0 {
-		t.Errorf("%q should be equal to %q", mock.numSent, 0)
+		t.Errorf("%d should be equal to %d", mock.numSent, 0)
 	}
 	if mock.httpSent != 0 {
-		t.Errorf("%q should be equal to %q", mock.httpSent, 0)
+		t.Errorf("%d should be equal to %d", mock.httpSent, 0)
 	}
 
 	m = message.MakeString("")
 	m.SetPriority(level.Alert)
 	s.sender.Send(m)
 	if mock.numSent != 0 {
-		t.Errorf("%q should be equal to %q", mock.numSent, 0)
+		t.Errorf("%d should be equal to %d", mock.numSent, 0)
 	}
 	if mock.httpSent != 0 {
-		t.Errorf("%q should be equal to %q", mock.httpSent, 0)
+		t.Errorf("%d should be equal to %d", mock.httpSent, 0)
 	}
 
 	m = message.MakeString("world")
 	m.SetPriority(level.Alert)
 	s.sender.Send(m)
 	if mock.numSent != 1 {
-		t.Errorf("%q should be equal to %q", mock.numSent, 1)
+		t.Errorf("%d should be equal to %d", mock.numSent, 1)
 	}
 	if mock.httpSent != 1 {
-		t.Errorf("%q should be equal to %q", mock.httpSent, 1)
+		t.Errorf("%d should be equal to %d", mock.httpSent, 1)
 	}
 }
 
@@ -158,10 +158,10 @@ func TestSendMethodWithError(t *testing.T) {
 		t.Error("shoud not have been false")
 	}
 	if mock.numSent != 0 {
-		t.Errorf("%q should be equal to %q", mock.numSent, 0)
+		t.Errorf("%d should be equal to %d", mock.numSent, 0)
 	}
 	if mock.httpSent != 0 {
-		t.Errorf("%q should be equal to %q", mock.httpSent, 0)
+		t.Errorf("%d should be equal to %d", mock.httpSent, 0)
 	}
 	if mock.failSend {
 		t.Error("shoud not have been true")
@@ -171,19 +171,19 @@ func TestSendMethodWithError(t *testing.T) {
 	m.SetPriority(level.Alert)
 	s.sender.Send(m)
 	if mock.numSent != 1 {
-		t.Errorf("%q should be equal to %q", mock.numSent, 1)
+		t.Errorf("%d should be equal to %d", mock.numSent, 1)
 	}
 	if mock.httpSent != 1 {
-		t.Errorf("%q should be equal to %q", mock.httpSent, 1)
+		t.Errorf("%d should be equal to %d", mock.httpSent, 1)
 	}
 
 	mock.failSend = true
 	s.sender.Send(m)
 	if mock.numSent != 1 {
-		t.Errorf("%q should be equal to %q", mock.numSent, 1)
+		t.Errorf("%d should be equal to %d", mock.numSent, 1)
 	}
 	if mock.httpSent != 1 {
-		t.Errorf("%q should be equal to %q", mock.httpSent, 1)
+		t.Errorf("%d should be equal to %d", mock.httpSent, 1)
 	}
 }
 
@@ -194,10 +194,10 @@ func TestBatchSendMethod(t *testing.T) {
 		t.Error("shoud not have been false")
 	}
 	if mock.numSent != 0 {
-		t.Errorf("%q should be equal to %q", mock.numSent, 0)
+		t.Errorf("%d should be equal to %d", mock.numSent, 0)
 	}
 	if mock.httpSent != 0 {
-		t.Errorf("%q should be equal to %q", mock.httpSent, 0)
+		t.Errorf("%d should be equal to %d", mock.httpSent, 0)
 	}
 
 	m1 := message.MakeString("hello")
@@ -213,10 +213,10 @@ func TestBatchSendMethod(t *testing.T) {
 
 	s.sender.Send(g)
 	if mock.numSent != 2 {
-		t.Errorf("%q should be equal to %q", mock.numSent, 2)
+		t.Errorf("%d should be equal to %d", mock.numSent, 2)
 	}
 	if mock.httpSent != 1 {
-		t.Errorf("%q should be equal to %q", mock.httpSent, 1)
+		t.Errorf("%d should be equal to %d", mock.httpSent, 1)
 	}
 }
 
@@ -227,10 +227,10 @@ func TestBatchSendMethodWithEror(t *testing.T) {
 		t.Error("shoud not have been false")
 	}
 	if mock.numSent != 0 {
-		t.Errorf("%q should be equal to %q", mock.numSent, 0)
+		t.Errorf("%d should be equal to %d", mock.numSent, 0)
 	}
 	if mock.httpSent != 0 {
-		t.Errorf("%q should be equal to %q", mock.httpSent, 0)
+		t.Errorf("%d should be equal to %d", mock.httpSent, 0)
 	}
 	if mock.failSend {
 		t.Error("shoud not have been true")
@@ -249,18 +249,18 @@ func TestBatchSendMethodWithEror(t *testing.T) {
 
 	s.sender.Send(g)
 	if mock.numSent != 2 {
-		t.Errorf("%q should be equal to %q", mock.numSent, 2)
+		t.Errorf("%d should be equal to %d", mock.numSent, 2)
 	}
 	if mock.httpSent != 1 {
-		t.Errorf("%q should be equal to %q", mock.httpSent, 1)
+		t.Errorf("%d should be equal to %d", mock.httpSent, 1)
 	}
 
 	mock.failSend = true
 	s.sender.Send(g)
 	if mock.numSent != 2 {
-		t.Errorf("%q should be equal to %q", mock.numSent, 2)
+		t.Errorf("%d should be equal to %d", mock.numSent, 2)
 	}
 	if mock.httpSent != 1 {
-		t.Errorf("%q should be equal to %q", mock.httpSent, 1)
+		t.Errorf("%d should be equal to %d", mock.httpSent, 1)
 	}
 }

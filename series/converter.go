@@ -8,7 +8,6 @@ import (
 	"github.com/tychoish/fun/dt"
 	"github.com/tychoish/fun/fn"
 	"github.com/tychoish/fun/irt"
-	"github.com/tychoish/fun/stw"
 	"github.com/tychoish/grip/message"
 )
 
@@ -160,9 +159,10 @@ func getEvents(in any) []*Event {
 	case Event:
 		return []*Event{&ev}
 	case []Event:
-		out := make([]*Event, 0, len(ev))
+		out := make([]*Event, len(ev))
 		for idx := range ev {
-			out[idx] = stw.Ptr(ev[idx])
+			v := ev[idx]
+			out[idx] = &v
 		}
 		return out
 	case EventExtractor:
