@@ -8,6 +8,7 @@ on:
       - "go.sum"
       - "go.work"
       - "go.work.sum"
+      - ".github/workflows/lint.yml"
     branches:
       - main
   push:
@@ -17,6 +18,7 @@ on:
       - "go.sum"
       - "go.work"
       - "go.work.sum"
+      - ".github/workflows/lint.yml"
     branches:
       - main
 
